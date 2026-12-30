@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The licence check (REUSE) and a sign-off (DCO) on every commit – both from falkoss/starterpack, pinned by commit. The
+# PDF is pdf.yml's.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  licences:
+    uses: falkoss/starterpack/.github/workflows/reuse.yml@c69f7a898c12e72a47f222d28158501a1a01fc0d
+  sign-off:
+    uses: falkoss/starterpack/.github/workflows/dco.yml@c69f7a898c12e72a47f222d28158501a1a01fc0d
